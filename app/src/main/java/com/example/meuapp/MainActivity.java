@@ -12,51 +12,44 @@ import java.lang.reflect.Array;
 import java.util.Random;
 
 public class MainActivity extends AppCompatActivity {
-    ImageView imageview;
-    Button btnCalcular;
-    EditText peso;
-    EditText altura;
-    TextView resul,classi;
+
+    Button bntAvancar, bntVoltar;
+    ImageView imageView;
+
+    Integer imagens[] = new Integer[]{
+            R.drawable.cachorro,
+            R.drawable.gardem,
+            R.drawable.happy,
+            R.drawable.patinho,
+            R.drawable.porquinho
+    };
+    int posicao = 0;
+    @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-        imageview=findViewById(R.id.imageView);
-        btnCalcular=findViewById(R.id.button);
-        peso=findViewById(R.id.etPeso);
-        altura=findViewById(R.id.etAltura);
-        resul=findViewById(R.id.tvResul);
-        classi=findViewById(R.id.tvClass);
 
-        btnCalcular.setOnClickListener(v -> {
+        bntAvancar=findViewById(R.id.buttonAvancar);
+        bntVoltar=findViewById(R.id.buttonVoltar);
+        imageView=findViewById(R.id.imageView);
+        imageView.setImageResource(imagens[posicao]);
 
-            String pesoStr = peso.getText().toString();
-            String alturaStr = altura.getText().toString();
-
-            float valorPeso = Float.parseFloat(pesoStr);
-            float valorAltura = Float.parseFloat(alturaStr);
-
-            float IMC = (valorPeso / (valorAltura*valorAltura));
-            resul.setText(String.format("IMC: %.2f", IMC));
-            if (IMC < 18.5){
-                classi.setText("Abaixo do Peso");
-                imageview.setImageResource(R.drawable.abaixopeso);
-            } else if (IMC >= 18.5 && IMC <= 24.9 ) {
-                classi.setText("Peso Normal");
-                imageview.setImageResource(R.drawable.normal);
-            } else if (IMC >= 25 && IMC <= 29.9) {
-                classi.setText("Sobrepeso");
-                imageview.setImageResource(R.drawable.sobrepeso);
-            } else if (IMC >= 30 && IMC <= 34.9) {
-                classi.setText("Obesidade Grau 1");
-                imageview.setImageResource(R.drawable.obesidade1);
-            }else if (IMC >= 35 && IMC <= 39.9) {
-                classi.setText("Obesidade Grau 2");
-                imageview.setImageResource(R.drawable.obesidade2);
-            }else {
-                classi.setText("Obesidade Grau 3");
-                imageview.setImageResource(R.drawable.obesidade3);
+        bntAvancar.setOnClickListener(v -> {
+            if (posicao==imagens.length-1){
+                posicao = 0;
+            }else{
+                posicao++;
             }
+            imageView.setImageResource(imagens[posicao]);
+        });
+
+        bntVoltar.setOnClickListener(v -> {
+            if (posicao < 1){
+                posicao = 4;
+            }else{
+                posicao--;
+            }imageView.setImageResource(imagens[posicao]);
         });
     }
 }
